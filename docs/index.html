@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Turn fingerspelled hand shapes into text using a webcam and a browser-based recognition model.">
+  <meta name="theme-color" content="#f6f5f0">
+  <title>Sign Lab — Hand signs to text</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/styles.css">
+  <script type="module" src="./assets/app.mjs"></script>
+</head>
+<body>
+  <a class="skip-link" href="#demo">Skip to demo</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="wordmark" href="./"><span class="brand-mark" aria-hidden="true"></span>Sign Lab</a>
+      <nav aria-label="Main navigation">
+        <a href="#how-it-works">How it works</a>
+        <a href="https://github.com/arshakroshan12/sign-language">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="intro" aria-labelledby="title">
+      <p class="eyebrow"><span></span> Hand sign recognition</p>
+      <h1 id="title">Hand signs to text.</h1>
+      <p>Fingerspell in front of your camera and build a transcript one letter at a time. Camera frames stay in your browser.</p>
+    </section>
+
+    <section class="workspace" id="demo" aria-label="Recognition demo" tabindex="-1">
+      <div class="panel camera-panel">
+        <div class="panel-heading">
+          <h2>Camera</h2>
+          <span class="feed-state" id="feed-state" data-mode="idle"><i aria-hidden="true"></i><span id="feed-label">Off</span></span>
+        </div>
+        <div class="viewfinder" id="viewfinder" data-mode="idle">
+          <video id="video" autoplay playsinline muted hidden aria-label="Mirrored camera preview"></video>
+          <canvas id="landmarks" aria-hidden="true"></canvas>
+          <div class="finder-marks" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <div class="view-caption" aria-hidden="true"><span id="view-caption">Landmark preview</span><span>21 points</span></div>
+        </div>
+        <div class="camera-controls">
+          <button class="button primary" id="camera-button" type="button"><span class="camera-icon" aria-hidden="true"></span><span id="camera-label">Start camera</span></button>
+          <button class="button secondary" id="sample-button" type="button"><span class="play-icon" aria-hidden="true"></span><span id="sample-label">Try a sample</span></button>
+        </div>
+        <p class="camera-note" id="camera-note" role="status">Use one hand in even lighting.</p>
+        <noscript><p class="camera-note">Enable JavaScript to use the camera or the sample.</p></noscript>
+      </div>
+
+      <div class="panel result-panel">
+        <div class="prediction">
+          <div class="panel-heading">
+            <h2>Prediction</h2>
+            <span class="micro" id="prediction-mode">Waiting</span>
+          </div>
+          <div class="prediction-main">
+            <div class="letter" id="letter" aria-label="Current prediction">—</div>
+            <div class="confidence"><span>Model confidence</span><strong id="confidence">—</strong></div>
+          </div>
+          <div class="hold-track" role="progressbar" id="hold-track" aria-label="Time held to add a letter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="hold-fill"></div></div>
+          <p class="prediction-hint" id="prediction-hint">Hold a steady sign to add a letter.</p>
+        </div>
+        <div class="transcript">
+          <div class="panel-heading">
+            <h2>Transcript</h2>
+            <span class="micro" id="count">0 letters</span>
+          </div>
+          <label class="visually-hidden" for="transcript">Editable transcript</label>
+          <textarea id="transcript" spellcheck="false" placeholder="Recognized letters appear here." rows="3"></textarea>
+          <div class="edit-controls">
+            <button type="button" class="button small" id="space" disabled>+ Space</button>
+            <button type="button" class="button small" id="undo" disabled>Undo</button>
+            <button type="button" class="button small" id="clear" disabled>Clear</button>
+          </div>
+          <div class="output-controls">
+            <button type="button" class="button small" id="speak" disabled>Read aloud</button>
+            <button type="button" class="button small" id="copy" disabled>Copy text</button>
+          </div>
+          <p class="visually-hidden" id="announcement" role="status"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="guide" id="how-it-works" aria-labelledby="guide-title">
+      <h2 id="guide-title">How it works</h2>
+      <div class="guide-copy">
+        <p>MediaPipe tracks 21 landmarks on one hand. A convolutional neural network uses their positions to predict a letter. Hold a sign for about a second and a half to add it. To repeat a letter, lower your hand and sign it again.</p>
+        <p>The model classifies individual hand poses. Moving signs such as J and Z can be unreliable, and the demo does not interpret full sign language sentences.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer shell">
+    <span>Sign Lab</span>
+    <a href="https://github.com/arshakroshan12/sign-language">View source on GitHub <span aria-hidden="true">↗</span></a>
+  </footer>
+</body>
+</html>
